@@ -4,16 +4,15 @@ applications:
       phases:
         preBuild:
           commands:
-            - npm ci
+            - cd .. && npm ci
         build:
           commands:
-            - npm run generate --workspace=playground
+            - npm run generate
       artifacts:
-        baseDirectory: playground/.output/public
+        baseDirectory: .output/public
         files:
           - '**/*'
       cache:
         paths:
-          - node_modules/**/*
-      buildPath: /
+          - ../node_modules/**/*
     appRoot: playground

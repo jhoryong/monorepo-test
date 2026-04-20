@@ -1,0 +1,18 @@
+version: 1
+applications:
+  - frontend:
+      phases:
+        preBuild:
+          commands:
+            - cd .. && npm ci
+        build:
+          commands:
+            - npm run generate
+      artifacts:
+        baseDirectory: .output/public
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - ../node_modules/**/*
+    appRoot: playground
